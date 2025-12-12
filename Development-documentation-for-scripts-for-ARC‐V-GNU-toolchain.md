@@ -1,6 +1,6 @@
 # Buildlib for ARC-V GNU toolchain
 
-`riscv64-snps-elf-buildlib` is a Python script which helps a user to build Picolibc, libgcc and libstdc++ for a custom target configuration.
+`riscv64-snps-elf-buildlib` is a Python script which helps a user to build Picolibc, libgcc and libstdc++ for a custom target configuration. The development is done in [ykolerov/buildlib-slow](https://github.com/foss-for-synopsys-dwc-arc-processors/arcv-tcf-wrapper/tree/ykolerov/buildlib-slow) branch.
 
 ## How buildlib tool works
 
@@ -22,7 +22,16 @@ $ ./riscv64-snps-elf-buildlib build \
     --mcmodel medlow \
     --nproc 4 \
     --cflags "-O3 -g0"
-
+INFO: Found GCC in PATH: /SCRATCH/ykolerov/tools/gcc-arcv-elf-picolibc-latest/bin/riscv64-snps-elf-gcc
+INFO: Creating a symbolic link to Picolibc sources: /home/ykolerov/workspace/arc-v/gcc-buildlib/custom-build/picolibc
+INFO: Creating a build directory: /home/ykolerov/workspace/arc-v/gcc-buildlib/custom-build/arcv-tcf-wrapper/buildlib/build-picolibc
+INFO: Configuring Picolibc library.
+INFO: Building Picolibc library.
+INFO: Installing Picolibc library.
+INFO: Creating a symbolic link to GCC sources: /home/ykolerov/workspace/arc-v/gcc-buildlib/custom-build/gcc
+INFO: Creating a build directory: /home/ykolerov/workspace/arc-v/gcc-buildlib/custom-build/arcv-tcf-wrapper/buildlib/build-gcc
+INFO: Configuring GCC.
+INFO: Building libgcc and libstdc++.
 ```
 
 Here is a `buildlib` directory structure:
