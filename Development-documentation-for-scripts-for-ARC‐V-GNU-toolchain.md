@@ -2,6 +2,59 @@
 
 `riscv64-snps-elf-buildlib` is a Python script which helps a user to build Picolibc, libgcc and libstdc++ for a custom target configuration.
 
+## How buildlib tool works
+
+1. First, `buildlib` tries to find `riscv64-snps-elf-gcc` in `PATH` or in a local directory. It fails if GCC could not be found.
+2. Create the main `buildlib` directory and build directories for Picolibc and GCC. Create symbolic links for Picolibc and GCC sources.
+3. Configure, build and install Picolibc and then GCC. All libraries are installed to the `buildlib` directory.
+4. Delete symbolic links to sources and build directories for Picolibc and GCC (if `--no-clean` is not passed).
+
+Build a sample configuration:
+
+```
+$ ./riscv64-snps-elf-buildlib build \
+    --buildlib-dir-path buildlib \
+    --gcc-sources-dir-path <path-to-gcc> \
+    --picolibc-sources-dir-path <path-to-picolibc> \
+    --march rv32imac \
+    --mabi ilp32 \
+    --mtune arc-v-rmx-500-series \
+    --mcmodel medlow \
+    --nproc 4 \
+    --cflags "-O3 -g0"
+
+```
+
+Here is a `buildlib` directory structure:
+
+```
+tree -d -L 3 buildlib
+buildlib
+├── lib
+│   └── gcc
+│       └── riscv64-snps-elf
+├── riscv64-snps-elf
+│   ├── include
+│   │   ├── arpa
+│   │   ├── bits
+│   │   ├── c++
+│   │   ├── machine
+│   │   ├── rpc
+│   │   ├── ssp
+│   │   └── sys
+│   ├── lib
+│   └── sys-include
+│       ├── arpa
+│       ├── bits
+│       ├── machine
+│       ├── rpc
+│       ├── ssp
+│       └── sys
+└── share
+    └── gcc-15.2.0
+        └── python
+```
+
 ## Building an application with custom libraries
 
 To build and link an application with a custom library, you need to pass extra arguments:
