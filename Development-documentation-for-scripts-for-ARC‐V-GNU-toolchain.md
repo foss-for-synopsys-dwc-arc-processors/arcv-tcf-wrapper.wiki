@@ -28,7 +28,7 @@ $ ./riscv64-snps-elf-buildlib build \
 Here is a `buildlib` directory structure:
 
 ```
-tree -d -L 3 buildlib
+$ tree -d -L 3 buildlib
 buildlib
 ├── lib
 │   └── gcc
@@ -54,6 +54,8 @@ buildlib
     └── gcc-15.2.0
         └── python
 ```
+
+So, basically `buildlib` directory is a subset of toolchain's directory.
 
 ## Building an application with custom libraries
 
