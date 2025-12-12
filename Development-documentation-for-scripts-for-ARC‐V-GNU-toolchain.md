@@ -4,6 +4,8 @@
 
 ## How buildlib tool works
 
+These steps are performed to build a custom configuration:
+
 1. First, `buildlib` tries to find `riscv64-snps-elf-gcc` in `PATH` or in a local directory. It fails if GCC could not be found.
 2. Create the main `buildlib` directory and build directories for Picolibc and GCC. Create symbolic links for Picolibc and GCC sources.
 3. Configure, build and install Picolibc and then GCC. All libraries are installed to the `buildlib` directory.
@@ -32,6 +34,9 @@ INFO: Creating a symbolic link to GCC sources: /home/ykolerov/workspace/arc-v/gc
 INFO: Creating a build directory: /home/ykolerov/workspace/arc-v/gcc-buildlib/custom-build/arcv-tcf-wrapper/buildlib/build-gcc
 INFO: Configuring GCC.
 INFO: Building libgcc and libstdc++.
+INFO: Installing libgcc and libstdc++.
+INFO: Saving buildlib.specs.
+INFO: Finished building and installing libgcc and libstdc++.
 ```
 
 Here is a `buildlib` directory structure:
